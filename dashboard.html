@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background-color: #f4f6f9; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+        
+        /* Navbar */
+        .navbar { background-color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.1); }
+        .navbar-brand { font-weight: bold; color: #333; }
+        
+        /* Cards */
+        .card { 
+            border: none; 
+            box-shadow: 0 2px 4px rgba(0,0,0,.05); 
+            margin-bottom: 20px; 
+            border-radius: 8px; 
+            height: 100%; 
+        }
+        .card-header { background-color: #fff; border-bottom: 1px solid #eee; font-weight: 600; padding: 15px; }
+        .card-body { padding: 15px; }
+
+        /* Total Users Card Styling */
+        .total-users-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 20px;
+        }
+        .total-icon { font-size: 3.5rem; color: #0d6efd; margin-bottom: 10px; }
+        .total-count { font-size: 4rem; font-weight: 700; color: #212529; line-height: 1; }
+        .total-label { color: #6c757d; font-size: 1.1rem; margin-top: 5px; }
+
+        /* Lists Styling */
+        .list-group-item { border: none; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+        .list-group-item:last-child { border-bottom: none; }
+        .progress { height: 6px; margin-top: 5px; }
+
+        /* Table Styling */
+        .table thead th { background-color: #f8f9fa; color: #495057; font-weight: 600; }
+        .table td { vertical-align: middle; }
+        
+        /* Badges */
+        .badge-active { background-color: #d1e7dd; color: #0f5132; padding: 5px 10px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; }
+        .badge-inactive { background-color: #f8d7da; color: #842029; padding: 5px 10px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; }
+        .badge-suspended { background-color: #fff3cd; color: #664d03; padding: 5px 10px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">LOGO</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+                <form class="d-flex ms-3" style="max-width: 400px; width: 100%;">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
+                        <input class="form-control border-start-0" type="search" placeholder="Search">
+                    </div>
+                </form>
+
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="form.html">New User</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="clearData()">Clear Data</a></li>
+                    
+                    <li class="nav-item ms-3">
+                        <button class="btn btn-outline-danger btn-sm" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-1"></i> Logout
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid" style="margin-top: 80px;">
+        
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="total-users-container">
+                            <i class="fas fa-users total-icon"></i>
+                            <div class="total-count" id="totalCount">0</div>
+                            <div class="total-label">Total Users</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">User Types (%)</div>
+                    <div class="card-body" style="height: 250px; overflow-y: auto;">
+                        <ul class="list-group" id="typeList"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">City Wise Users</div>
+                    <div class="card-body">
+                        <div style="height: 220px; display: flex; justify-content: center;">
+                            <canvas id="cityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>Recent Users</span>
+                        <a href="form.html" class="btn btn-sm btn-primary">+ Add New</a>
+                    </div>
+                    <div class="card-body p-0 table-responsive" style="height: 320px; overflow-y: auto;">
+                        <table class="table table-hover mb-0">
+                            <thead style="position: sticky; top: 0; z-index: 1;">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Status</th>
+                                    <th>City</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTableBody"></tbody>
+                        </table>
+                        <div id="noDataMsg" class="text-center p-4 text-muted" style="display:none;">No data found.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">Weekly Activity (Day Wise)</div>
+                    <div class="card-body" style="height: 320px;">
+                        <div style="height: 100%;">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // --- 1. GET DATA ---
+        const data = JSON.parse(localStorage.getItem('onboardingData')) || [];
+        const total = data.length;
+
+        // --- 2. UPDATE TOTAL USERS ---
+        document.getElementById('totalCount').innerText = total.toLocaleString();
+
+        // --- 3. HELPER FUNCTION ---
+        function getCounts(key) {
+            const counts = {};
+            data.forEach(item => {
+                const val = item[key] || "Unknown";
+                counts[val] = (counts[val] || 0) + 1;
+            });
+            return counts;
+        }
+
+        // --- 4. POPULATE USER TYPE LIST (With %) ---
+        const typeCounts = getCounts('type');
+        const typeListEl = document.getElementById('typeList');
+        
+        if (total === 0) {
+            typeListEl.innerHTML = '<li class="text-muted text-center mt-4">No data available</li>';
+        } else {
+            for (const [type, count] of Object.entries(typeCounts)) {
+                const percent = Math.round((count / total) * 100);
+                let color = 'bg-primary';
+                if(type === 'Agency') color = 'bg-warning';
+                if(type === 'Sub Agency') color = 'bg-success';
+
+                const html = `
+                <li class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">${type}</span>
+                        <span class="badge ${color} rounded-pill">${count}</span>
+                    </div>
+                    <div class="d-flex justify-content-between small text-muted mt-1">
+                        <span>${percent}%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar ${color}" role="progressbar" style="width: ${percent}%"></div>
+                    </div>
+                </li>`;
+                typeListEl.innerHTML += html;
+            }
+        }
+
+        // --- 5. RENDER CITY WISE USERS (PIE CHART) ---
+        const cityCounts = getCounts('location');
+        new Chart(document.getElementById('cityChart'), {
+            type: 'pie',
+            data: {
+                labels: Object.keys(cityCounts),
+                datasets: [{
+                    data: Object.values(cityCounts),
+                    backgroundColor: [
+                        '#0d6efd', '#6610f2', '#6f42c1', '#d63384', 
+                        '#dc3545', '#fd7e14', '#ffc107', '#198754'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } }
+            }
+        });
+
+        // --- 6. POPULATE TABLE ---
+        const tbody = document.getElementById('userTableBody');
+        if (total === 0) {
+            document.getElementById('noDataMsg').style.display = 'block';
+        } else {
+            data.slice().reverse().slice(0, 10).forEach(user => {
+                let badgeClass = 'badge-active';
+                if(user.status === 'Inactive') badgeClass = 'badge-inactive';
+                if(user.status === 'Suspended') badgeClass = 'badge-suspended';
+                let displayCity = user.location || user.city || "Unknown";
+
+                const row = `<tr>
+                    <td class="fw-bold">${user.name}</td>
+                    <td><span class="${badgeClass}">${user.status}</span></td>
+                    <td>${displayCity}</td> 
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // --- 7. RENDER GRAPH COMPARISON (WEEKLY) ---
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const weeklyData = [0, 0, 0, 0, 0, 0, 0];
+        
+        data.forEach(item => {
+            if(item.date) {
+                const d = new Date(item.date);
+                weeklyData[d.getDay()]++;
+            }
+        });
+
+        new Chart(document.getElementById('trendChart'), {
+            type: 'bar',
+            data: {
+                labels: days,
+                datasets: [
+                    {
+                        label: 'This Week',
+                        data: weeklyData,
+                        backgroundColor: '#0d6efd',
+                        barPercentage: 0.6
+                    },
+                    {
+                        label: 'Last Week (Target)',
+                        data: [2, 5, 3, 6, 4, 8, 5],
+                        backgroundColor: '#e9ecef',
+                        barPercentage: 0.6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+            }
+        });
+
+        function clearData() {
+            if(confirm('Clear all dashboard data?')) {
+                localStorage.removeItem('onboardingData');
+                location.reload();
+            }
+        }
+
+        // --- 8. LOGOUT FUNCTION ---
+        function logout() {
+            // Optional: Clear session flag
+            localStorage.removeItem('isLoggedIn');
+            // Redirect to Login Page
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

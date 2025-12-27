@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { background-color: #f4f6f9; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+        
+        /* Navbar Styling */
+        .navbar { background-color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.1); }
+        .navbar-brand { font-weight: bold; color: #333; }
+
+        /* Form Styling */
+        .form-container { 
+            background-color: #fff; 
+            max-width: 750px; 
+            margin: 0 auto; 
+            border-radius: 4px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+            overflow: visible; 
+        }
+        .blue-header-strip { height: 10px; background-color: #0d6efd; width: 100%; }
+        .form-content { padding: 30px; }
+        
+        /* Custom Multi-select Dropdown Styling */
+        .dropdown-toggle.form-select-style { background-color: #fff; border: 1px solid #ced4da; color: #212529; text-align: left; display: flex; justify-content: space-between; align-items: center; width: 100%; overflow: hidden; white-space: nowrap; }
+        .dropdown-toggle.form-select-style.is-invalid { border-color: #dc3545; }
+        .scrollable-menu { max-height: 250px; overflow-y: auto; }
+        .form-check { cursor: pointer; margin-bottom: 0; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard.html">LOGO</a>
+            <div class="collapse navbar-collapse justify-content-between">
+                <form class="d-flex ms-3" style="max-width: 400px; width: 100%;">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
+                        <input class="form-control border-start-0" type="search" placeholder="Search">
+                    </div>
+                </form>
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#">New User</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 80px; margin-bottom: 50px;">
+        <div class="form-container">
+            <div class="blue-header-strip"></div>
+            <div class="form-content">
+                <h2 class="mb-4">Onboarding Form</h2>
+
+                <form id="onboardingForm" novalidate>
+                    
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Name</label>
+                        <div class="col-sm-9"><input type="text" class="form-control" id="name" required></div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Contact Details</label>
+                        <div class="col-sm-9"><input type="text" class="form-control" id="contactDetails" placeholder="Phone / Email" required></div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Address Line 1</label>
+                        <div class="col-sm-9"><input type="text" class="form-control" id="addr1" required></div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Address Line 2</label>
+                        <div class="col-sm-9"><input type="text" class="form-control" id="addr2"></div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">State</label>
+                        <div class="col-sm-4">
+                            <select class="form-select" id="stateSelect" required><option selected disabled value="">Select State</option></select>
+                        </div>
+                        <label class="col-sm-1 col-form-label text-end">City</label>
+                        <div class="col-sm-4">
+                            <select class="form-select" id="citySelect" required><option selected disabled value="">Select State First</option></select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Pincode</label>
+                        <div class="col-sm-4">
+                            <div class="dropdown" id="dropdown-pincode">
+                                <button class="btn dropdown-toggle form-select-style" type="button" data-bs-toggle="dropdown" aria-expanded="false">Select Pincodes</button>
+                                <ul class="dropdown-menu scrollable-menu">
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="110001"><label class="form-check-label">110001</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="400001"><label class="form-check-label">400001</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="560001"><label class="form-check-label">560001</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="600001"><label class="form-check-label">600001</label></div></div></li>
+                                </ul>
+                            </div>
+                            <div id="error-pincode" class="text-danger small mt-1 d-none">Select at least one.</div>
+                        </div>
+                        <label class="col-sm-1 col-form-label text-end">Area</label>
+                        <div class="col-sm-4">
+                            <div class="dropdown" id="dropdown-area">
+                                <button class="btn dropdown-toggle form-select-style" type="button" data-bs-toggle="dropdown" aria-expanded="false">Select Area</button>
+                                <ul class="dropdown-menu scrollable-menu">
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Civil Lines"><label class="form-check-label">Civil Lines</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="MG Road"><label class="form-check-label">MG Road</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Indiranagar"><label class="form-check-label">Indiranagar</label></div></div></li>
+                                </ul>
+                            </div>
+                            <div id="error-area" class="text-danger small mt-1 d-none">Select at least one.</div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">DOB</label>
+                        <div class="col-sm-4"><input type="date" class="form-control" id="dob" required></div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Gender</label>
+                        <div class="col-sm-9 d-flex align-items-center">
+                            <div class="form-check me-3"><input class="form-check-input" type="radio" name="gender" value="Male" required checked><label class="form-check-label">Male</label></div>
+                            <div class="form-check me-3"><input class="form-check-input" type="radio" name="gender" value="Female" required><label class="form-check-label">Female</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="gender" value="Other" required><label class="form-check-label">Other</label></div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Cities</label>
+                        <div class="col-sm-6">
+                            <div class="dropdown" id="dropdown-cities">
+                                <button class="btn dropdown-toggle form-select-style" type="button" data-bs-toggle="dropdown" aria-expanded="false">Select Cities</button>
+                                <ul class="dropdown-menu scrollable-menu">
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Mumbai"><label class="form-check-label">Mumbai</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Delhi"><label class="form-check-label">Delhi</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Bangalore"><label class="form-check-label">Bangalore</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Hyderabad"><label class="form-check-label">Hyderabad</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Chennai"><label class="form-check-label">Chennai</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Kolkata"><label class="form-check-label">Kolkata</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Pune"><label class="form-check-label">Pune</label></div></div></li>
+                                </ul>
+                            </div>
+                            <div id="error-cities" class="text-danger small mt-1 d-none">Select at least one city.</div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Languages</label>
+                        <div class="col-sm-9">
+                            <div class="dropdown" id="dropdown-languages">
+                                <button class="btn dropdown-toggle form-select-style" type="button" data-bs-toggle="dropdown" aria-expanded="false">Select Languages</button>
+                                <ul class="dropdown-menu scrollable-menu">
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="English"><label class="form-check-label">English</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Hindi"><label class="form-check-label">Hindi</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Marathi"><label class="form-check-label">Marathi</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Tamil"><label class="form-check-label">Tamil</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Telugu"><label class="form-check-label">Telugu</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Kannada"><label class="form-check-label">Kannada</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Malayalam"><label class="form-check-label">Malayalam</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Bengali"><label class="form-check-label">Bengali</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Gujarati"><label class="form-check-label">Gujarati</label></div></div></li>
+                                    <li><div class="dropdown-item"><div class="form-check"><input class="form-check-input" type="checkbox" value="Punjabi"><label class="form-check-label">Punjabi</label></div></div></li>
+                                </ul>
+                            </div>
+                            <div id="error-languages" class="text-danger small mt-1 d-none">Select at least one language.</div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Status</label>
+                        <div class="col-sm-4">
+                            <select class="form-select" id="statusSelect" required>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="Suspended">Suspended</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Onboarding Date</label>
+                        <div class="col-sm-4"><input type="date" class="form-control" id="onboardDate" required></div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <label class="col-sm-3 col-form-label">Type</label>
+                        <div class="col-sm-4">
+                            <select class="form-select" id="typeSelect" required>
+                                <option value="Individual">Individual</option>
+                                <option value="Agency">Agency</option>
+                                <option value="Sub Agency">Sub Agency</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12 text-center">
+                            <button type="submit" class="btn btn-primary px-5">Submit to Dashboard</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 1. Comprehensive Indian Data
+        const indiaData = {
+            "Andaman and Nicobar Islands": ["Port Blair"],
+            "Andhra Pradesh": ["Visakhapatnam", "Vijayawada", "Guntur", "Nellore", "Kurnool", "Tirupati"],
+            "Arunachal Pradesh": ["Itanagar", "Tawang", "Pasighat"],
+            "Assam": ["Guwahati", "Silchar", "Dibrugarh", "Jorhat"],
+            "Bihar": ["Patna", "Gaya", "Bhagalpur", "Muzaffarpur"],
+            "Chandigarh": ["Chandigarh"],
+            "Chhattisgarh": ["Raipur", "Bhilai", "Bilaspur", "Korba"],
+            "Dadra and Nagar Haveli": ["Silvassa"],
+            "Daman and Diu": ["Daman", "Diu"],
+            "Delhi": ["New Delhi", "North Delhi", "South Delhi", "East Delhi", "West Delhi"],
+            "Goa": ["Panaji", "Margao", "Vasco da Gama"],
+            "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Gandhinagar"],
+            "Haryana": ["Gurugram", "Faridabad", "Panipat", "Ambala"],
+            "Himachal Pradesh": ["Shimla", "Manali", "Dharamshala", "Solan"],
+            "Jammu and Kashmir": ["Srinagar", "Jammu", "Anantnag"],
+            "Jharkhand": ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro"],
+            "Karnataka": ["Bengaluru", "Mysuru", "Hubballi", "Mangaluru", "Belagavi"],
+            "Kerala": ["Thiruvananthapuram", "Kochi", "Kozhikode", "Thrissur"],
+            "Ladakh": ["Leh", "Kargil"],
+            "Lakshadweep": ["Kavaratti"],
+            "Madhya Pradesh": ["Bhopal", "Indore", "Gwalior", "Jabalpur", "Ujjain"],
+            "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Nashik", "Aurangabad", "Thane"],
+            "Manipur": ["Imphal"],
+            "Meghalaya": ["Shillong", "Tura"],
+            "Mizoram": ["Aizawl"],
+            "Nagaland": ["Kohima", "Dimapur"],
+            "Odisha": ["Bhubaneswar", "Cuttack", "Rourkela", "Puri"],
+            "Puducherry": ["Puducherry"],
+            "Punjab": ["Ludhiana", "Amritsar", "Jalandhar", "Chandigarh"],
+            "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer"],
+            "Sikkim": ["Gangtok"],
+            "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem"],
+            "Telangana": ["Hyderabad", "Warangal", "Nizamabad"],
+            "Tripura": ["Agartala"],
+            "Uttar Pradesh": ["Lucknow", "Kanpur", "Varanasi", "Agra", "Noida", "Ghaziabad"],
+            "Uttarakhand": ["Dehradun", "Haridwar", "Roorkee", "Nainital"],
+            "West Bengal": ["Kolkata", "Howrah", "Durgapur", "Siliguri"]
+        };
+
+        window.onload = function() {
+            const stateSelect = document.getElementById("stateSelect");
+            for (let state in indiaData) { let opt = document.createElement("option"); opt.value = state; opt.text = state; stateSelect.appendChild(opt); }
+            
+            // Setup Multi-selects
+            ['dropdown-cities', 'dropdown-pincode', 'dropdown-area', 'dropdown-languages'].forEach(id => setupMultiSelect(id));
+            
+            // Linked Dropdown Logic
+            stateSelect.addEventListener('change', function() {
+                const citySelect = document.getElementById("citySelect");
+                citySelect.innerHTML = '<option selected disabled value="">Select City</option>';
+                if(this.value && indiaData[this.value]) indiaData[this.value].forEach(c => citySelect.innerHTML += `<option value="${c}">${c}</option>`);
+            });
+
+            setupSubmit();
+        };
+
+        function setupMultiSelect(id) {
+            const dropdown = document.getElementById(id);
+            const btn = dropdown.querySelector('.dropdown-toggle');
+            const boxes = dropdown.querySelectorAll('.form-check-input');
+            const err = dropdown.nextElementSibling;
+            
+            boxes.forEach(box => {
+                box.addEventListener('change', () => {
+                    let cnt = Array.from(boxes).filter(b => b.checked).length;
+                    btn.innerText = cnt > 0 ? cnt + ' Selected' : 'Select...';
+                    if(cnt > 0) { btn.classList.remove('is-invalid'); err.classList.add('d-none'); }
+                });
+            });
+        }
+        
+        function getChecked(id) { return Array.from(document.querySelectorAll(`#${id} .form-check-input:checked`)).map(c => c.value); }
+
+        function setupSubmit() {
+            document.getElementById('onboardingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate Multi-selects
+                let valid = true;
+                ['dropdown-cities', 'dropdown-pincode', 'dropdown-area', 'dropdown-languages'].forEach(id => {
+                    if(getChecked(id).length === 0) {
+                        document.getElementById(id).querySelector('.dropdown-toggle').classList.add('is-invalid');
+                        document.getElementById(id).nextElementSibling.classList.remove('d-none');
+                        valid = false;
+                    }
+                });
+
+                if (!this.checkValidity() || !valid) { this.classList.add('was-validated'); return; }
+
+                // Collect Data
+                const newData = {
+                    name: document.getElementById('name').value,
+                    contact: document.getElementById('contactDetails').value,
+                    city: document.getElementById('citySelect').value,
+                    state: document.getElementById('stateSelect').value,
+                    status: document.getElementById('statusSelect').value,
+                    type: document.getElementById('typeSelect').value,
+                    date: document.getElementById('onboardDate').value,
+                    // Additional fields saved for completeness
+                    dob: document.getElementById('dob').value,
+                    gender: document.querySelector('input[name="gender"]:checked').value,
+                    location: document.getElementById('citySelect').value, // Used for graphs
+                    languages: getChecked('dropdown-languages'),
+                    areas: getChecked('dropdown-area'),
+                    pincodes: getChecked('dropdown-pincode'),
+                    targetCities: getChecked('dropdown-cities')
+                };
+
+                // Save to LocalStorage
+                let db = JSON.parse(localStorage.getItem('onboardingData')) || [];
+                db.push(newData);
+                localStorage.setItem('onboardingData', JSON.stringify(db));
+
+                alert("Data Saved! Redirecting to Dashboard...");
+                window.location.href = "dashboard.html";
+            });
+        }
+    </script>
+</body>
+</html>
